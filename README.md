@@ -4,23 +4,23 @@ This repository includes extensive code for an application related to the game "
 
 To start the back end,
 
-1. Download Latest Microsoft Visual C++ Redistributable Version from https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version .
+1. Install Visual Studio Community 2026 18.13.2.
 
-2. Install Microsoft Visual C++ 2015-2022 Redistributable (x64) - 14.42.34438.
+2. Install NVIDIA CUDA Toolkit 13.5.1 (https://developer.nvidia.com/cuda-downloads?target_os=Windows&target_arch=x86_64&target_version=11&target_type=exe_local) and cuDNN 9.29.0 (https://developer.nvidia.com/cudnn-downloads?target_os=Windows&target_arch=x86_64&target_version=11&target_type=exe_local).
 
-3. Download the Windows (x86, 64-bit), MSI Installer for MySQL Community Server 9.2.0 Innovation from https://dev.mysql.com/downloads/mysql/ .
+3. Download the Windows (x86, 64-bit), MSI Installer for MySQL Community Server 26.10.0.1 Innovation from https://dev.mysql.com/downloads/mysql/ .
 
 4. Install MySQL with setup type Typical.
 
 5. Run MySQL 9.2 Configurator.
 
-6. Specify a MySQL Root Password.
+6. Specify a MySQL Root Password (e.g., "password").
 
 7. Execute configuration.
 
-8. Change MySQL password in `cud_database/settings.py`.
+8. Create `cud_database/settings.py` based on `cud_database/settings_template.py`.
 
-9. Install Python 3.13.2.
+9. Install Python 3.14.
 
 10. Change directory to root.
 
@@ -30,19 +30,19 @@ To start the back end,
 
 13. Run `python -m pip install --upgrade pip`.
 
-14. TODO: Create `requirements.txt`.
+14. TODO: Create `requirements.txt` to install `pymysql` and `pydantic_settings`.
 
 15. Run `python cud_database/set_up_or_tear_down_game_database --set_up`.
 
 16. Run `python generate_board_geometry/generate_board_geometry.py`.
 
-17. Install [asio 1.30.2](https://think-async.com/Asio/Download.html).
+17. Install [Asio 1.40.0](https://think-async.com/Asio/Download.html).
     
-18. Install [Crow 1.2.1.2](https://github.com/CrowCpp/Crow).
+18. Install [Crow 1.3.5](https://github.com/CrowCpp/Crow).
 
-19. Install [Windows (x86, 64-bit), ZIP Archive Debug Binaries for MySQL Connector 9.2.0](https://dev.mysql.com/downloads/connector/cpp/).
+19. Install [Windows (x86, 64-bit), ZIP Archive Debug Binaries for MySQL Connector 26.10.0](https://dev.mysql.com/downloads/connector/cpp/).
 
-20. Install [libtorch 2.6.0 for Windows, C++/Java, and CUDA 12.6](https://download.pytorch.org/libtorch/cu126/libtorch-win-shared-with-deps-debug-2.6.0%2Bcu126.zip).
+20. Install [libtorch 2.16.0 for Windows, C++/Java, and CUDA 13.5](https://pytorch.org/get-started/locally/).
 
 21. Install [stb_image_write.h](https://github.com/nothings/stb/blob/master/stb_image_write.h).
 
