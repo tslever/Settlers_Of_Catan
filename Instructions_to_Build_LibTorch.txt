@@ -1,0 +1,1652 @@
+In Command Prompt,
+
+Microsoft Windows [Version 10.0.26300.10251]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\thoma>call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvarsall.bat" x64
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.13.2
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x64'
+
+C:\Users\thoma>where cl
+C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe
+
+C:\Users\thoma>cl
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+usage: cl [ option... ] filename... [ /link linkoption... ]
+
+C:\Users\thoma>echo %VisualStudioVersion%
+18.0
+
+C:\Users\thoma>echo %VCToolsVersion%
+14.52.37025
+
+C:\Users\thoma>echo %VSCMD_ARG_TGT_ARCH%
+x64
+
+C:\Users\thoma>git --version
+git version 2.55.0.windows.3
+
+C:\Users\thoma>py -3.14 --version
+Python 3.14.6
+
+C:\Users\thoma>nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Sun_Nov_26_02:20:24_Pacific_Standard_Time_2026
+Cuda compilation tools, release 13.5, V13.5.79
+Build cuda_13.5.r13.5/compiler.39514324_0
+
+C:\Users\thoma>nvidia-smi
+Sat Dec 26 11:35:47 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 610.91                 KMD Version: 610.91        CUDA UMD Version: 13.3     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4060 ...  WDDM  |   00000000:01:00.0 Off |                  N/A |
+| N/A   38C    P3             22W /   40W |       0MiB /   8188MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+C:\Users\thoma>echo %CUDA_PATH%
+C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5
+
+C:\Users\thoma>mkdir C:\src
+
+C:\Users\thoma>cd /d C:\src
+
+C:\src>git clone --branch v2.16.0 --depth 1 https://github.com/pytorch/pytorch.git pytorch-2.16.0
+Cloning into 'pytorch-2.16.0'...
+remote: Enumerating objects: 14420, done.
+remote: Counting objects: 100% (14420/14420), done.
+remote: Compressing objects: 100% (12814/12814), done.
+remote: Total 14420 (delta 1520), reused 6345 (delta 1217), pack-reused 0 (from 0)
+Receiving objects: 100% (14420/14420), 81.91 MiB | 18.21 MiB/s, done.
+Resolving deltas: 100% (1520/1520), done.
+Note: switching to '27e20e8715c941909a0fabc8d9efb408936a04b1'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Updating files: 100% (22411/22411), done.
+
+C:\src>cd /d C:\src\pytorch-2.16.0
+
+C:\src\pytorch-2.16.0>git config --global core.longpaths true
+
+C:\src\pytorch-2.16.0>git submodule sync --recursive
+
+C:\src\pytorch-2.16.0>git submodule update --init --recursive --jobs 4
+
+Submodule 'android/libs/fbjni' (https://github.com/facebookincubator/fbjni.git) registered for path 'android/libs/fbjni'
+Submodule 'third_party/NNPACK_deps/FP16' (https://github.com/Maratyszcza/FP16.git) registered for path 'third_party/FP16'
+Submodule 'third_party/NNPACK_deps/FXdiv' (https://github.com/Maratyszcza/FXdiv.git) registered for path 'third_party/FXdiv'
+Submodule 'third_party/NVTX' (https://github.com/NVIDIA/NVTX.git) registered for path 'third_party/NVTX'
+Submodule 'third_party/VulkanMemoryAllocator' (https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git) registered for path 'third_party/VulkanMemoryAllocator'
+Submodule 'third_party/XNNPACK' (https://github.com/google/XNNPACK.git) registered for path 'third_party/XNNPACK'
+Submodule 'third_party/aiter' (https://github.com/ROCm/aiter.git) registered for path 'third_party/aiter'
+Submodule 'third_party/benchmark' (https://github.com/google/benchmark.git) registered for path 'third_party/benchmark'
+Submodule 'third_party/composable_kernel' (https://github.com/ROCm/composable_kernel.git) registered for path 'third_party/composable_kernel'
+Submodule 'third_party/cpp-httplib' (https://github.com/yhirose/cpp-httplib.git) registered for path 'third_party/cpp-httplib'
+Submodule 'third_party/cpuinfo' (https://github.com/pytorch/cpuinfo.git) registered for path 'third_party/cpuinfo'
+Submodule 'third_party/cudnn_frontend' (https://github.com/NVIDIA/cudnn-frontend.git) registered for path 'third_party/cudnn_frontend'
+Submodule 'third_party/cutlass' (https://github.com/NVIDIA/cutlass.git) registered for path 'third_party/cutlass'
+Submodule 'third_party/fbgemm' (https://github.com/pytorch/fbgemm) registered for path 'third_party/fbgemm'
+Submodule 'third_party/flash-attention' (https://github.com/Dao-AILab/flash-attention.git) registered for path 'third_party/flash-attention'
+Submodule 'third_party/flatbuffers' (https://github.com/google/flatbuffers.git) registered for path 'third_party/flatbuffers'
+Submodule 'third_party/fmt' (https://github.com/fmtlib/fmt.git) registered for path 'third_party/fmt'
+Submodule 'third_party/gemmlowp/gemmlowp' (https://github.com/google/gemmlowp.git) registered for path 'third_party/gemmlowp/gemmlowp'
+Submodule 'third_party/gloo' (https://github.com/pytorch/gloo) registered for path 'third_party/gloo'
+Submodule 'third_party/googletest' (https://github.com/google/googletest.git) registered for path 'third_party/googletest'
+Submodule 'third_party/ideep' (https://github.com/intel/ideep) registered for path 'third_party/ideep'
+Submodule 'third_party/ittapi' (https://github.com/intel/ittapi.git) registered for path 'third_party/ittapi'
+Submodule 'third_party/kleidiai' (https://github.com/ARM-software/kleidiai.git) registered for path 'third_party/kleidiai'
+Submodule 'third_party/mimalloc' (https://github.com/microsoft/mimalloc.git) registered for path 'third_party/mimalloc'
+Submodule 'third_party/mslk' (https://github.com/meta-pytorch/MSLK.git) registered for path 'third_party/mslk'
+Submodule 'third_party/nlohmann' (https://github.com/nlohmann/json.git) registered for path 'third_party/nlohmann'
+Submodule 'third_party/onnx' (https://github.com/onnx/onnx.git) registered for path 'third_party/onnx'
+Submodule 'third_party/pocketfft' (https://github.com/mreineck/pocketfft) registered for path 'third_party/pocketfft'
+Submodule 'third_party/protobuf' (https://github.com/protocolbuffers/protobuf.git) registered for path 'third_party/protobuf'
+Submodule 'third_party/NNPACK_deps/psimd' (https://github.com/Maratyszcza/psimd.git) registered for path 'third_party/psimd'
+Submodule 'third_party/NNPACK_deps/pthreadpool' (https://github.com/google/pthreadpool.git) registered for path 'third_party/pthreadpool'
+Submodule 'third_party/pybind11' (https://github.com/pybind/pybind11.git) registered for path 'third_party/pybind11'
+Submodule 'third_party/sleef' (https://github.com/shibatch/sleef) registered for path 'third_party/sleef'
+Submodule 'third_party/tensorpipe' (https://github.com/pytorch/tensorpipe.git) registered for path 'third_party/tensorpipe'
+Cloning into 'C:/src/pytorch-2.16.0/android/libs/fbjni'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/FXdiv'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/FP16'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/XNNPACK'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/NVTX'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/benchmark'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/VulkanMemoryAllocator'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/cpp-httplib'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/cpuinfo'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/composable_kernel'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/cutlass'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/fbgemm'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/flash-attention'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/flatbuffers'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/fmt'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/cudnn_frontend'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/gemmlowp/gemmlowp'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/gloo'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/ideep'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/ittapi'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/googletest'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/kleidiai'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/mslk'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/mimalloc'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/onnx'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/pocketfft'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/aiter'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/psimd'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/pthreadpool'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/pybind11'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/sleef'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/tensorpipe'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/nlohmann'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/protobuf'...
+Submodule path 'android/libs/fbjni': checked out '7e1e1fe3858c63c251c637ae41a20de425dde96f'
+Submodule path 'third_party/FP16': checked out '4dfe081cf6bcd15db339cf2680b9281b8451eeb3'
+Submodule path 'third_party/FXdiv': checked out 'b408327ac2a15ec3e43352421954f5b1967701d1'
+Submodule path 'third_party/NVTX': checked out 'b20b676e62e09621bc8dddc62e5596908c104d06'
+Submodule path 'third_party/VulkanMemoryAllocator': checked out '1d8f600fd424278486eade7ed3e877c99f0846b1'
+Submodule path 'third_party/XNNPACK': checked out '51a0103656eff6fc9bfd39a4597923c4b542c883'
+Submodule path 'third_party/aiter': checked out '971d98b8ed4003639486134a435df7e2ef9c0475'
+Submodule '3rdparty/composable_kernel' (https://github.com/ROCm/composable_kernel.git) registered for path 'third_party/aiter/3rdparty/composable_kernel'
+Cloning into 'C:/src/pytorch-2.16.0/third_party/aiter/3rdparty/composable_kernel'...
+Submodule path 'third_party/aiter/3rdparty/composable_kernel': checked out 'af7118e342580ecd3f71edce7b1d0ba465012ecf'
+Submodule path 'third_party/benchmark': checked out '299e5928955cc62af9968370293b916f5130916f'
+Submodule path 'third_party/composable_kernel': checked out 'c57609f165e9cbe2ba25685fbad5a6122c08eb7b'
+Submodule path 'third_party/cpp-httplib': checked out '62d899feac3cf9215a55f2b43da250fdd98d2156'
+Submodule path 'third_party/cpuinfo': checked out 'bc3c01e230c6974283e4b89421cfb0e232435589'
+Submodule path 'third_party/cudnn_frontend': checked out '42286a6fb8792055f3db80403350e80114ea086c'
+Submodule path 'third_party/cutlass': checked out '098de2a652cf8f00fd70b2df54051c7eccbb855a'
+Submodule path 'third_party/fbgemm': checked out 'bf6dce360a4fe133bc779e2fd036277678509f95'
+Submodule 'external/asmjit' (https://github.com/asmjit/asmjit.git) registered for path 'third_party/fbgemm/external/asmjit'
+Submodule 'external/composable_kernel' (https://github.com/ROCm/composable_kernel.git) registered for path 'third_party/fbgemm/external/composable_kernel'
+Submodule 'external/cpuinfo' (https://github.com/pytorch/cpuinfo) registered for path 'third_party/fbgemm/external/cpuinfo'
+Submodule 'external/cutlass' (https://github.com/jwfromm/cutlass) registered for path 'third_party/fbgemm/external/cutlass'
+Submodule 'external/googletest' (https://github.com/google/googletest) registered for path 'third_party/fbgemm/external/googletest'
+Submodule 'external/hipify_torch' (https://github.com/ROCmSoftwarePlatform/hipify_torch.git) registered for path 'third_party/fbgemm/external/hipify_torch'
+Submodule 'external/json' (https://github.com/nlohmann/json.git) registered for path 'third_party/fbgemm/external/json'
+Cloning into 'C:/src/pytorch-2.16.0/third_party/fbgemm/external/asmjit'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/fbgemm/external/composable_kernel'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/fbgemm/external/cpuinfo'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/fbgemm/external/hipify_torch'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/fbgemm/external/googletest'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/fbgemm/external/cutlass'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/fbgemm/external/json'...
+Submodule path 'third_party/fbgemm/external/asmjit': checked out 'a3199e8857792cd10b7589ff5d58343d2c9008ea'
+Submodule path 'third_party/fbgemm/external/composable_kernel': checked out '7fe50dc3da2069d6645d9deb8c017a876472a977'
+Submodule path 'third_party/fbgemm/external/cpuinfo': checked out '161a9ec374884f4b3e85725cb22e05f9458fdc93'
+Submodule path 'third_party/fbgemm/external/cutlass': checked out '571edeb2d0ac872a8392fc49285b156b07884b4e'
+Submodule path 'third_party/fbgemm/external/googletest': checked out '52eb8108c5bdec04579160ae17225d66034bd723'
+Submodule path 'third_party/fbgemm/external/hipify_torch': checked out '63b6a7b541fa7f08f8475ca7d74054db36ff2691'
+Submodule path 'third_party/fbgemm/external/json': checked out '55f93686c01528224f448c19128836e7df245f72'
+Submodule path 'third_party/flash-attention': checked out 'bb25ba3ce4b1c8df5d4ef6a94807f0d3910599ca'
+Submodule 'csrc/composable_kernel' (https://github.com/ROCm/composable_kernel.git) registered for path 'third_party/flash-attention/csrc/composable_kernel'
+Submodule 'csrc/cutlass' (https://github.com/NVIDIA/cutlass.git) registered for path 'third_party/flash-attention/csrc/cutlass'
+Submodule 'third_party/aiter' (https://github.com/ROCm/aiter.git) registered for path 'third_party/flash-attention/third_party/aiter'
+Cloning into 'C:/src/pytorch-2.16.0/third_party/flash-attention/csrc/composable_kernel'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/flash-attention/csrc/cutlass'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/flash-attention/third_party/aiter'...
+Submodule path 'third_party/flash-attention/csrc/composable_kernel': checked out 'c56c6750d0fc54ed771d532cc92c316423449614'
+Submodule path 'third_party/flash-attention/csrc/cutlass': checked out '7127592069c2fe01b041e174ba4345ef9b279671'
+Submodule path 'third_party/flash-attention/third_party/aiter': checked out 'f0966b0aed0b38198e2e1ca1cff8cca343bbcb7e'
+Submodule '3rdparty/composable_kernel' (https://github.com/ROCm/composable_kernel.git) registered for path 'third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel'
+Cloning into 'C:/src/pytorch-2.16.0/third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel'...
+Submodule path 'third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel': checked out 'af9e1d1f1ae347c22feeb08fd2d42645075e0c5d'
+Submodule path 'third_party/flatbuffers': checked out 'a2cd1ea3b6d3fee220106b5fed3f7ce8da9eb757'
+Submodule path 'third_party/fmt': checked out 'c0330b746600bfd91dbacb88837da5a16f947ba5'
+Submodule path 'third_party/gemmlowp/gemmlowp': checked out '3fb5c176c17c765a3492cd2f0321b0dab712f350'
+Submodule path 'third_party/gloo': checked out '74cc005ae13f69c11d8a41e50b42025b6730e796'
+Submodule path 'third_party/googletest': checked out '52eb8108c5bdec04579160ae17225d66034bd723'
+Submodule path 'third_party/ideep': checked out '788fed8c794f1e934b1c2330b69de3fed3905bec'
+Submodule 'mkl-dnn' (https://github.com/intel/mkl-dnn.git) registered for path 'third_party/ideep/mkl-dnn'
+Cloning into 'C:/src/pytorch-2.16.0/third_party/ideep/mkl-dnn'...
+Submodule path 'third_party/ideep/mkl-dnn': checked out 'a190d4ab9b001e930d91a9c323089602b6c3d730'
+Submodule path 'third_party/ittapi': checked out '0c57540822deb5dae43bef6c1cc9b3be4772a033'
+Submodule path 'third_party/kleidiai': checked out 'f68e4feebff1599632cdd900d1acf3ba9808aece'
+Submodule path 'third_party/mimalloc': checked out '2406cc5f3ab6d6e54fe560cdd66fa46eee775312'
+Submodule path 'third_party/mslk': checked out '3d332d1c0c0ac7765852c97b3979c9ef913e037f'
+Submodule 'external/composable_kernel' (https://github.com/ROCm/composable_kernel.git) registered for path 'third_party/mslk/external/composable_kernel'
+Submodule 'external/cutlass' (https://github.com/jwfromm/cutlass.git) registered for path 'third_party/mslk/external/cutlass'
+Submodule 'external/googletest' (https://github.com/google/googletest.git) registered for path 'third_party/mslk/external/googletest'
+Submodule 'external/hipify_torch' (https://github.com/ROCm/hipify_torch.git) registered for path 'third_party/mslk/external/hipify_torch'
+Cloning into 'C:/src/pytorch-2.16.0/third_party/mslk/external/composable_kernel'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/mslk/external/hipify_torch'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/mslk/external/googletest'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/mslk/external/cutlass'...
+Submodule path 'third_party/mslk/external/composable_kernel': checked out '7fe50dc3da2069d6645d9deb8c017a876472a977'
+Submodule path 'third_party/mslk/external/cutlass': checked out '571edeb2d0ac872a8392fc49285b156b07884b4e'
+Submodule path 'third_party/mslk/external/googletest': checked out '52eb8108c5bdec04579160ae17225d66034bd723'
+Submodule path 'third_party/mslk/external/hipify_torch': checked out '63b6a7b541fa7f08f8475ca7d74054db36ff2691'
+Submodule path 'third_party/nlohmann': checked out '55f93686c01528224f448c19128836e7df245f72'
+Submodule path 'third_party/onnx': checked out 'e709452ef2bbc1d113faf678c24e6d3467696e83'
+Submodule 'third_party/pybind11' (https://github.com/pybind/pybind11.git) registered for path 'third_party/onnx/third_party/pybind11'
+Cloning into 'C:/src/pytorch-2.16.0/third_party/onnx/third_party/pybind11'...
+Submodule path 'third_party/onnx/third_party/pybind11': checked out 'a2e59f0e7065404b44dfe92a28aca47ba1378dc4'
+Submodule path 'third_party/pocketfft': checked out '0fa0ef591e38c2758e3184c6c23e497b9f732ffa'
+Submodule path 'third_party/protobuf': checked out 'f0dc78d7e6e331b8c6bb2d5283e06aa26883ca7c'
+Submodule 'third_party/benchmark' (https://github.com/google/benchmark.git) registered for path 'third_party/protobuf/third_party/benchmark'
+Submodule 'third_party/googletest' (https://github.com/google/googletest.git) registered for path 'third_party/protobuf/third_party/googletest'
+Cloning into 'C:/src/pytorch-2.16.0/third_party/protobuf/third_party/benchmark'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/protobuf/third_party/googletest'...
+Submodule path 'third_party/protobuf/third_party/benchmark': checked out '5b7683f49e1e9223cf9927b24f6fd3d6bd82e3f8'
+Submodule path 'third_party/protobuf/third_party/googletest': checked out '5ec7f0c4a113e2f18ac2c6cc7df51ad6afc24081'
+Submodule path 'third_party/psimd': checked out '072586a71b55b7f8c584153d223e95687148a900'
+Submodule path 'third_party/pthreadpool': checked out 'a56dcd79c699366e7ac6466792c3025883ff7704'
+Submodule path 'third_party/pybind11': checked out '97bf890db679505a14dfe547a5e77bb2bd05dc90'
+Submodule path 'third_party/sleef': checked out '5a1d179df9cf652951b59010a2d2075372d67f68'
+Submodule path 'third_party/tensorpipe': checked out '2b4cd91092d335a697416b2a3cb398283246849d'
+Submodule 'third_party/googletest' (https://github.com/google/googletest.git) registered for path 'third_party/tensorpipe/third_party/googletest'
+Submodule 'third_party/libnop' (https://github.com/google/libnop.git) registered for path 'third_party/tensorpipe/third_party/libnop'
+Submodule 'third_party/libuv' (https://github.com/libuv/libuv.git) registered for path 'third_party/tensorpipe/third_party/libuv'
+Submodule 'third_party/pybind11' (https://github.com/pybind/pybind11.git) registered for path 'third_party/tensorpipe/third_party/pybind11'
+Cloning into 'C:/src/pytorch-2.16.0/third_party/tensorpipe/third_party/googletest'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/tensorpipe/third_party/libnop'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/tensorpipe/third_party/libuv'...
+Cloning into 'C:/src/pytorch-2.16.0/third_party/tensorpipe/third_party/pybind11'...
+Submodule path 'third_party/tensorpipe/third_party/googletest': checked out 'aee0f9d9b5b87796ee8a0ab26b7587ec30e8858e'
+Submodule path 'third_party/tensorpipe/third_party/libnop': checked out '910b55815be16109f04f4180e9adee14fb4ce281'
+Submodule path 'third_party/tensorpipe/third_party/libuv': checked out '5152db2cbfeb5582e9c27c5ea1dba2cd9e10759b'
+Submodule path 'third_party/tensorpipe/third_party/pybind11': checked out 'a23996fce38ff6ccfbcdc09f1e63f2c4be5ea2ef'
+Submodule 'tools/clang' (https://github.com/wjakob/clang-cindex-python3) registered for path 'third_party/tensorpipe/third_party/pybind11/tools/clang'
+Cloning into 'C:/src/pytorch-2.16.0/third_party/tensorpipe/third_party/pybind11/tools/clang'...
+Submodule path 'third_party/tensorpipe/third_party/pybind11/tools/clang': checked out '6a00cbc4a9b8e68b71caf7f774b3f9c753ae84d5'
+
+C:\src\pytorch-2.16.0>git describe --tags --exact-match
+v2.16.0
+
+C:\src\pytorch-2.16.0>py -3.14 -m venv C:\src\venv-libtorch
+
+C:\src\pytorch-2.16.0>call C:\src\venv-libtorch\Scripts\activate.bat
+
+(venv-libtorch) C:\src\pytorch-2.16.0>python -m pip install --upgrade pip setuptools wheel
+Requirement already satisfied: pip in C:\src\venv-libtorch\Lib\site-packages (26.1.2)
+Collecting pip
+  Using cached pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+Collecting setuptools
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel
+  Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting packaging>=24.0 (from wheel)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Using cached pip-26.3.1-py3-none-any.whl (2.0 MB)
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 13.0 MB/s  0:00:00
+Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Installing collected packages: setuptools, pip, packaging, wheel
+  Attempting uninstall: pip
+    Found existing installation: pip 26.1.2
+    Uninstalling pip-26.1.2:
+      Successfully uninstalled pip-26.1.2
+Successfully installed packaging-26.4 pip-26.3.1 setuptools-84.2.1 wheel-0.48.0
+
+(venv-libtorch) C:\src\pytorch-2.16.0>where python
+C:\src\venv-libtorch\Scripts\python.exe
+C:\Python314\python.exe
+C:\Users\thoma\AppData\Local\Microsoft\WindowsApps\python.exe
+
+(venv-libtorch) C:\src\pytorch-2.16.0>python -m pip install --upgrade pip setuptools wheel
+Requirement already satisfied: pip in C:\src\venv-libtorch\Lib\site-packages (26.1.2)
+Collecting pip
+  Using cached pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+Collecting setuptools
+  Downloading setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting wheel
+  Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting packaging>=24.0 (from wheel)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Using cached pip-26.3.1-py3-none-any.whl (2.0 MB)
+Downloading setuptools-84.2.1-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.3/876.3 kB 13.0 MB/s  0:00:00
+Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Installing collected packages: setuptools, pip, packaging, wheel
+  Attempting uninstall: pip
+    Found existing installation: pip 26.1.2
+    Uninstalling pip-26.1.2:
+      Successfully uninstalled pip-26.1.2
+Successfully installed packaging-26.4 pip-26.3.1 setuptools-84.2.1 wheel-0.48.0
+
+(venv-libtorch) C:\src\pytorch-2.16.0>where python
+C:\src\venv-libtorch\Scripts\python.exe
+C:\Python314\python.exe
+C:\Users\thoma\AppData\Local\Microsoft\WindowsApps\python.exe
+
+(venv-libtorch) C:\src\pytorch-2.16.0>python -m pip install --group dev
+Collecting scikit-build-core>=1.1.1
+  Downloading scikit_build_core-1.2.1-py3-none-any.whl.metadata (19 kB)
+Collecting setuptools<82,>=77.0.0
+  Downloading setuptools-81.0.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting spin
+  Downloading spin-0.19-py3-none-any.whl.metadata (10 kB)
+Collecting cmake>=3.27
+  Downloading cmake-4.5.1-py3-none-win_amd64.whl.metadata (7.0 kB)
+Collecting ninja
+  Downloading ninja-1.13.2-py3-none-win_amd64.whl.metadata (5.4 kB)
+Collecting numpy
+  Downloading numpy-2.5.5-cp314-cp314-win_amd64.whl.metadata (6.6 kB)
+Requirement already satisfied: packaging>=24.2 in C:\src\venv-libtorch\Lib\site-packages (26.4)
+Collecting pyyaml
+  Downloading pyyaml-6.0.5-cp314-cp314-win_amd64.whl.metadata (2.4 kB)
+Collecting requests
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting typing-extensions>=4.15.0
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Requirement already satisfied: pip in C:\src\venv-libtorch\Lib\site-packages (26.3.1)
+Collecting expecttest>=0.3.0
+  Downloading expecttest-0.3.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting filelock
+  Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=0.8.5
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting hypothesis
+  Downloading hypothesis-6.179.0-cp314-cp314-win_amd64.whl.metadata (5.4 kB)
+Collecting jinja2
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting lintrunner
+  Downloading lintrunner-0.13.1-py3-none-win_amd64.whl.metadata (341 bytes)
+Collecting networkx>=2.5.1
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting optree>=0.13.0
+  Downloading optree-0.20.0-cp314-cp314-win_amd64.whl.metadata (33 kB)
+Collecting psutil
+  Downloading psutil-7.2.2-cp37-abi3-win_amd64.whl.metadata (22 kB)
+Collecting sympy>=1.13.3
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Requirement already satisfied: wheel in C:\src\venv-libtorch\Lib\site-packages (0.48.0)
+Collecting build[uv]
+  Downloading build-1.6.1-py3-none-any.whl.metadata (5.6 kB)
+Collecting pathspec>=0.12.0 (from scikit-build-core>=1.1.1)
+  Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Collecting click!=8.3.0,<8.6,>=8 (from spin)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting colorama (from spin)
+  Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+Collecting importlib_metadata>=7 (from spin)
+  Downloading importlib_metadata-10.2.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Downloading charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl.metadata (44 kB)
+Collecting idna<4,>=2.5 (from requests)
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests)
+  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting certifi>=2023.5.7 (from requests)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting pyproject_hooks (from build[uv])
+  Downloading pyproject_hooks-1.3.3-py3-none-any.whl.metadata (1.3 kB)
+Collecting uv>=0.1.18 (from build[uv])
+  Downloading uv-0.14.0-py3-none-win_amd64.whl.metadata (11 kB)
+Collecting sortedcontainers<3.0.0,>=2.1.0 (from hypothesis)
+  Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+Collecting MarkupSafe>=2.0 (from jinja2)
+  Downloading markupsafe-3.0.4-cp314-cp314-win_amd64.whl.metadata (2.8 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting zipp>=3.20 (from importlib_metadata>=7->spin)
+  Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting lazy-importer>=0.1 (from importlib_metadata>=7->spin)
+  Downloading lazy_importer-0.1.0-py3-none-any.whl.metadata (7.3 kB)
+Downloading setuptools-81.0.0-py3-none-any.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 7.7 MB/s  0:00:00
+Downloading scikit_build_core-1.2.1-py3-none-any.whl (300 kB)
+Downloading spin-0.19-py3-none-any.whl (32 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading cmake-4.5.1-py3-none-win_amd64.whl (43.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.9/43.9 MB 26.9 MB/s  0:00:01
+Downloading ninja-1.13.2-py3-none-win_amd64.whl (311 kB)
+Downloading numpy-2.5.5-cp314-cp314-win_amd64.whl (12.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 36.0 MB/s  0:00:00
+Downloading pyyaml-6.0.5-cp314-cp314-win_amd64.whl (158 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl (218 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading build-1.6.1-py3-none-any.whl (31 kB)
+Downloading expecttest-0.3.0-py3-none-any.whl (8.2 kB)
+Downloading filelock-4.7.0-py3-none-any.whl (250 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading hypothesis-6.179.0-cp314-cp314-win_amd64.whl (1.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 37.4 MB/s  0:00:00
+Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading lintrunner-0.13.1-py3-none-win_amd64.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 51.4 MB/s  0:00:00
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 38.3 MB/s  0:00:00
+Downloading optree-0.20.0-cp314-cp314-win_amd64.whl (581 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 581.4/581.4 kB 40.9 MB/s  0:00:00
+Downloading psutil-7.2.2-cp37-abi3-win_amd64.whl (137 kB)
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 40.9 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 20.7 MB/s  0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading importlib_metadata-10.2.0-py3-none-any.whl (34 kB)
+Downloading lazy_importer-0.1.0-py3-none-any.whl (12 kB)
+Downloading markupsafe-3.0.4-cp314-cp314-win_amd64.whl (14 kB)
+Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+Downloading uv-0.14.0-py3-none-win_amd64.whl (15.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.9/15.9 MB 46.8 MB/s  0:00:00
+Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Downloading pyproject_hooks-1.3.3-py3-none-any.whl (10 kB)
+Installing collected packages: sortedcontainers, mpmath, zipp, uv, urllib3, typing-extensions, sympy, setuptools, pyyaml, pyproject_hooks, psutil, pathspec, numpy, ninja, networkx, MarkupSafe, lintrunner, lazy-importer, idna, hypothesis, fsspec, filelock, expecttest, colorama, cmake, click, charset_normalizer, certifi, scikit-build-core, requests, optree, jinja2, importlib_metadata, build, spin
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 84.2.1
+    Uninstalling setuptools-84.2.1:
+      Successfully uninstalled setuptools-84.2.1
+Successfully installed MarkupSafe-3.0.4 build-1.6.1 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cmake-4.5.1 colorama-0.4.6 expecttest-0.3.0 filelock-4.7.0 fsspec-2026.9.0 hypothesis-6.179.0 idna-3.22 importlib_metadata-10.2.0 jinja2-3.1.6 lazy-importer-0.1.0 lintrunner-0.13.1 mpmath-1.3.0 networkx-3.7 ninja-1.13.2 numpy-2.5.5 optree-0.20.0 pathspec-1.1.1 psutil-7.2.2 pyproject_hooks-1.3.3 pyyaml-6.0.5 requests-2.34.2 scikit-build-core-1.2.1 setuptools-81.0.0 sortedcontainers-2.4.0 spin-0.19 sympy-1.14.0 typing-extensions-4.16.0 urllib3-2.8.1 uv-0.14.0 zipp-4.1.2
+
+(venv-libtorch) C:\src\pytorch-2.16.0>python -m pip install mkl-static mkl-include
+Collecting mkl-static
+  Downloading mkl_static-2026.3.0-py2.py3-none-win_amd64.whl.metadata (1.8 kB)
+Collecting mkl-include
+  Downloading mkl_include-2026.3.0-py2.py3-none-win_amd64.whl.metadata (1.7 kB)
+Collecting intel-openmp<2027,>=2025 (from mkl-static)
+  Downloading intel_openmp-2026.3.0-py2.py3-none-win_amd64.whl.metadata (1.3 kB)
+Collecting tbb-devel==2023.* (from mkl-static)
+  Downloading tbb_devel-2023.3.0-py3-none-win_amd64.whl.metadata (1.2 kB)
+Collecting intel-cmplr-lib-ur==2026.3.0 (from intel-openmp<2027,>=2025->mkl-static)
+  Downloading intel_cmplr_lib_ur-2026.3.0-py2.py3-none-win_amd64.whl.metadata (1.3 kB)
+Collecting umf==1.3.* (from intel-cmplr-lib-ur==2026.3.0->intel-openmp<2027,>=2025->mkl-static)
+  Downloading umf-1.3.0-py2.py3-none-win_amd64.whl.metadata (1.1 kB)
+Collecting tbb==2023.3.0 (from tbb-devel==2023.*->mkl-static)
+  Downloading tbb-2023.3.0-py3-none-win_amd64.whl.metadata (1.1 kB)
+Collecting tcmlib==1.* (from tbb==2023.3.0->tbb-devel==2023.*->mkl-static)
+  Downloading tcmlib-1.7.0-py2.py3-none-win_amd64.whl.metadata (1.0 kB)
+Downloading mkl_static-2026.3.0-py2.py3-none-win_amd64.whl (231.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 231.7/231.7 MB 19.8 MB/s  0:00:11
+Downloading mkl_include-2026.3.0-py2.py3-none-win_amd64.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 25.4 MB/s  0:00:00
+Downloading intel_openmp-2026.3.0-py2.py3-none-win_amd64.whl (23.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.3/23.3 MB 20.2 MB/s  0:00:01
+Downloading intel_cmplr_lib_ur-2026.3.0-py2.py3-none-win_amd64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 23.0 MB/s  0:00:00
+Downloading tbb_devel-2023.3.0-py3-none-win_amd64.whl (7.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 22.1 MB/s  0:00:00
+Downloading tbb-2023.3.0-py3-none-win_amd64.whl (436 kB)
+Downloading tcmlib-1.7.0-py2.py3-none-win_amd64.whl (393 kB)
+Downloading umf-1.3.0-py2.py3-none-win_amd64.whl (300 kB)
+Installing collected packages: tcmlib, mkl-include, umf, tbb, tbb-devel, intel-cmplr-lib-ur, intel-openmp, mkl-static
+Successfully installed intel-cmplr-lib-ur-2026.3.0 intel-openmp-2026.3.0 mkl-include-2026.3.0 mkl-static-2026.3.0 tbb-2023.3.0 tbb-devel-2023.3.0 tcmlib-1.7.0 umf-1.3.0
+
+(venv-libtorch) C:\src\pytorch-2.16.0>python -m pip install cmake ninja
+Requirement already satisfied: cmake in C:\src\venv-libtorch\Lib\site-packages (4.5.1)
+Requirement already satisfied: ninja in C:\src\venv-libtorch\Lib\site-packages (1.13.2)
+
+(venv-libtorch) C:\src\pytorch-2.16.0>cmake --version
+cmake version 4.5.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+(venv-libtorch) C:\src\pytorch-2.16.0>ninja --version
+1.13.2.git.kitware.jobserver-pipe-1
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "DISTUTILS_USE_SDK=1"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CMAKE_GENERATOR=Ninja"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CMAKE_PREFIX_PATH=%VIRTUAL_ENV%"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "DEBUG=1"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "REL_WITH_DEB_INFO="
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CMAKE_BUILD_TYPE=Debug"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "BUILD_SHARED_LIBS=ON"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDA_PATH=C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDA_HOME=%CUDA_PATH%"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDAToolkit_ROOT=%CUDA_PATH%"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "PATH=%CUDA_PATH%\bin\x64;%CUDA_PATH%\bin;%PATH%"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "USE_CUDA=1"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "USE_CUDNN=1"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>where nvcc
+C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.5\bin\nvcc.exe
+
+(venv-libtorch) C:\src\pytorch-2.16.0>nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Sun_Nov_26_02:20:24_Pacific_Standard_Time_2026
+Cuda compilation tools, release 13.5, V13.5.79
+Build cuda_13.5.r13.5/compiler.39514324_0
+
+(venv-libtorch) C:\src\pytorch-2.16.0>where /r "C:\Program Files\NVIDIA\CUDNN" cudnn.h
+C:\Program Files\NVIDIA\CUDNN\v9.29\include\12.9\cudnn.h
+C:\Program Files\NVIDIA\CUDNN\v9.29\include\13.5\cudnn.h
+
+(venv-libtorch) C:\src\pytorch-2.16.0>where /r "C:\Program Files\NVIDIA\CUDNN" cudnn.lib
+C:\Program Files\NVIDIA\CUDNN\v9.29\lib\12.9\x64\cudnn.lib
+C:\Program Files\NVIDIA\CUDNN\v9.29\lib\13.5\x64\cudnn.lib
+
+(venv-libtorch) C:\src\pytorch-2.16.0>where /r "C:\Program Files\NVIDIA\CUDNN" cudnn64_9.dll
+C:\Program Files\NVIDIA\CUDNN\v9.29\bin\12.9\x64\cudnn64_9.dll
+C:\Program Files\NVIDIA\CUDNN\v9.29\bin\13.5\x64\cudnn64_9.dll
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_ROOT=C:\Program Files\NVIDIA\CUDNN\v9.29"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_ROOT_DIR=%CUDNN_ROOT%"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_INCLUDE_DIR=%CUDNN_ROOT%\include\13.5"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_LIB_DIR=%CUDNN_ROOT%\lib\13.5\x64"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_LIBRARY=%CUDNN_LIB_DIR%\cudnn.lib"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_BIN=%CUDNN_ROOT%\bin\13.5"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "PATH=%CUDNN_BIN%;%PATH%"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir "%CUDNN_INCLUDE_DIR%\cudnn.h"
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\Program Files\NVIDIA\CUDNN\v9.29\include\13.5
+
+12/01/2026  07:00 AM             3,096 cudnn.h
+               1 File(s)          3,096 bytes
+               0 Dir(s)  321,373,986,816 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir "%CUDNN_LIBRARY%"
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\Program Files\NVIDIA\CUDNN\v9.29\lib\13.5\x64
+
+12/01/2026  07:00 AM            67,768 cudnn.lib
+               1 File(s)         67,768 bytes
+               0 Dir(s)  321,373,986,816 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir "%CUDNN_BIN%\cudnn64_9.dll"
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\Program Files\NVIDIA\CUDNN\v9.29\bin\13.5
+
+File Not Found
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_BIN=%CUDNN_ROOT%\bin\13.5\x64"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir "%CUDNN_BIN%\cudnn64_9.dll"
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\Program Files\NVIDIA\CUDNN\v9.29\bin\13.5\x64
+
+12/01/2026  07:00 AM           275,056 cudnn64_9.dll
+               1 File(s)        275,056 bytes
+               0 Dir(s)  321,373,986,816 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CMAKE_INCLUDE_PATH=%VIRTUAL_ENV%\Library\include"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CMAKE_LIBRARY_PATH=%VIRTUAL_ENV%\Library\lib"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "LIB=%VIRTUAL_ENV%\Library\lib;%LIB%"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>where /r "%VIRTUAL_ENV%" mkl.h
+C:\src\venv-libtorch\Library\include\mkl.h
+
+(venv-libtorch) C:\src\pytorch-2.16.0>where /r "%VIRTUAL_ENV%" mkl_core.lib
+C:\src\venv-libtorch\Library\lib\mkl_core.lib
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "USE_DISTRIBUTED=0"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "USE_MAGMA=0"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "USE_XPU=0"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "BUILD_TEST=0"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "MAX_JOBS=2"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>nvidia-smi --query-gpu=name,compute_cap --format=csv
+name, compute_cap
+NVIDIA GeForce RTX 4060 Laptop GPU, 8.9
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "TORCH_CUDA_ARCH_LIST=8.9"
+
+(venv-libtorch) cd /d C:\src\pytorch-2.16.0
+
+(venv-libtorch) C:\src\pytorch-2.16.0>cd /d C:\src\pytorch-2.16.0
+
+(venv-libtorch) C:\src\pytorch-2.16.0>python tools\build_libtorch.py > C:\src\libtorch-build.log 2>%1
+
+In separate PowerShell, Get-Content C:\src\libtorch-build.log -Wait -Tail 50
+
+In Command Prompt,
+
+(venv-libtorch) C:\src\pytorch-2.16.0>findstr /I /C:"CMAKE_BUILD_TYPE:" /C:"CMAKE_GENERATOR:" /C:"CMAKE_CXX_COMPILER:" /C:"USE_CUDA:" /C:"USE_CUDNN:" /C:"BUILD_SHARED_LIBS:" build\CMakeCache.txt
+BUILD_SHARED_LIBS:BOOL=ON
+CMAKE_BUILD_TYPE:STRING=Debug
+CMAKE_CXX_COMPILER:FILEPATH=C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe
+SLEEF_BUILD_SHARED_LIBS:BOOL=OFF
+USE_CUDA:BOOL=1
+USE_CUDNN:BOOL=OFF
+protobuf_BUILD_SHARED_LIBS:BOOL=OFF
+CMAKE_GENERATOR:INTERNAL=Ninja
+
+(venv-libtorch) C:\src\pytorch-2.16.0>cd /d C:\src\pytorch-2.16.0
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_ROOT=C:\Program Files\NVIDIA\CUDNN\v9.29"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_ROOT_DIR="
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_INCLUDE_DIR=%CUDNN_ROOT%\include\13.5"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_LIB_DIR=%CUDNN_ROOT%\lib\13.5\x64"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_LIBRARY=%CUDNN_LIB_DIR%"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "CUDNN_BIN=%CUDNN_ROOT%\bin\13.5\x64"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "PATH=%CUDNN_BIN%;%PATH%"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "USE_CUDA=1"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "USE_CUDNN=1"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>set "BUILD_SHARED_LIBS=ON"
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir "%CUDNN_INCLUDE_DIR%\cudnn.h"
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\Program Files\NVIDIA\CUDNN\v9.29\include\13.5
+
+12/01/2026  07:00 AM             3,096 cudnn.h
+               1 File(s)          3,096 bytes
+               0 Dir(s)  257,960,493,056 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir "%CUDNN_INCLUDE_DIR%\cudnn_version.h"
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\Program Files\NVIDIA\CUDNN\v9.29\include\13.5
+
+12/01/2026  07:00 AM             3,186 cudnn_version.h
+               1 File(s)          3,186 bytes
+               0 Dir(s)  257,960,493,056 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir "%CUDNN_LIBRARY%\cudnn.lib"
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\Program Files\NVIDIA\CUDNN\v9.29\lib\13.5\x64
+
+12/01/2026  07:00 AM            67,768 cudnn.lib
+               1 File(s)         67,768 bytes
+               0 Dir(s)  257,960,493,056 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir "%CUDNN_BIN%\cudnn64_9.dll"
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\Program Files\NVIDIA\CUDNN\v9.29\bin\13.5\x64
+
+12/01/2026  07:00 AM           275,056 cudnn64_9.dll
+               1 File(s)        275,056 bytes
+               0 Dir(s)  257,960,493,056 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>where cudnn64_9.dll
+C:\Program Files\NVIDIA\CUDNN\v9.29\bin\13.5\x64\cudnn64_9.dll
+
+(venv-libtorch) C:\src\pytorch-2.16.0>cmake -S . -B build ^ -DUSE_CUDA:BOOL=ON ^ -DUSE_CUDNN:BOOL=ON ^ -DBUILD_SHARED_LIBS:BOOL=ON ^ -DCUDNN_ROOT:PATH="%CUDNN_ROOT%" ^ -DCUDNN_INCLUDE_DIR:PATH="%CUDNN_INCLUDE_DIR%" ^ -DCUDNN_LIBRARY:PATH="%CUDNN_LIB_DIR%" ^ -DCUDNN_INCLUDE_PATH:PATH="%CUDNN_INCLUDE_DIR%" ^ -DCUDNN_LIBRARY_PATH:FILEPATH="%CUDNN_LIB_DIR%\cudnn.lib"
+CMake Warning (deprecated) at CMakeLists.txt:48 (cmake_policy):
+  The OLD behavior for policy CMP0126 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (deprecated) at CMakeLists.txt:50 (cmake_policy):
+  The OLD behavior for policy CMP0146 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning at CMakeLists.txt:605 (message):
+  TensorPipe cannot be used on Windows.  Set it to OFF
+
+
+CMake Warning at CMakeLists.txt:607 (message):
+  KleidiAI cannot be used on Windows.  Set it to OFF
+
+
+-- Current compiler supports avx2 extension. Will build perfkernels.
+-- Compiler does not support SVE extension. Will not build perfkernels.
+-- PyTorch: CUDA detected: 13.5
+-- PyTorch: CUDA nvcc is: C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/bin/nvcc.exe
+-- PyTorch: CUDA toolkit directory: C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5
+-- PyTorch: Header version is: 13.5
+-- C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/lib/x64/nvrtc.lib shorthash is 629d40cf
+-- Found CUDNN: C:/Program Files/NVIDIA/CUDNN/v9.29/lib/13.5/x64/cudnn.lib
+-- USE_CUSPARSELT is set to 0. Compiling without cuSPARSELt support
+-- Could NOT find CUDSS (missing: CUDSS_LIBRARY_PATH CUDSS_INCLUDE_PATH)
+CMake Warning at cmake/public/cuda.cmake:233 (message):
+  Cannot find CUDSS library.  Turning the option off
+Call Stack (most recent call first):
+  cmake/Dependencies.cmake:29 (include)
+  CMakeLists.txt:1051 (include)
+
+
+-- USE_CUFILE is set to 0. Compiling without cuFile support
+CMake Warning at cmake/public/cuda.cmake:322 (message):
+  pytorch is not compatible with `CMAKE_CUDA_ARCHITECTURES` and will ignore
+  its value.  Please configure `TORCH_CUDA_ARCH_LIST` instead.
+Call Stack (most recent call first):
+  cmake/Dependencies.cmake:29 (include)
+  CMakeLists.txt:1051 (include)
+
+
+-- Added CUDA NVCC flags for: -gencode;arch=compute_89,code=sm_89
+-- Building using own protobuf under third_party per request.
+-- Use custom protobuf build.
+CMake Warning at cmake/ProtoBuf.cmake:51 (message):
+  Ancient protobuf forces CMake compatibility
+Call Stack (most recent call first):
+  cmake/ProtoBuf.cmake:103 (custom_protobuf_find)
+  cmake/Dependencies.cmake:95 (include)
+  CMakeLists.txt:1051 (include)
+
+
+CMake Warning (deprecated) at third_party/protobuf/cmake/CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning at third_party/protobuf/cmake/CMakeLists.txt:3 (message):
+  Calling of cmake with source directory set to "cmake" subdirectory of
+  Protocol Buffers project is deprecated.  Top-level directory of Protocol
+  Buffers project should be used instead.
+
+
+CMake Warning (deprecated) at third_party/protobuf/CMakeLists.txt:2 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  third_party/protobuf/cmake/CMakeLists.txt:9 (include)
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+--
+-- 3.21.12.0
+-- Caffe2 protobuf include directory: $<BUILD_INTERFACE:C:/src/pytorch-2.16.0/third_party/protobuf/src>$<INSTALL_INTERFACE:include>
+-- Trying to find preferred BLAS backend of choice: MKL
+-- MKL_THREADING = OMP
+-- MKL libraries: C:/src/venv-libtorch/Library/lib/mkl_intel_lp64.lib;C:/src/venv-libtorch/Library/lib/mkl_intel_thread.lib;C:/src/venv-libtorch/Library/lib/mkl_core.lib;C:/src/venv-libtorch/Library/lib/libiomp5md.lib
+-- MKL include directory: C:/src/venv-libtorch/Library/include
+-- MKL OpenMP type: Intel
+-- MKL OpenMP library: C:/src/venv-libtorch/Library/lib/libiomp5md.lib
+
+
+================================================================================
+Default C++ compiler flags
+(values may be overridden by CMAKE_CXX_STANDARD and CXX_STANDARD):
+
+CMAKE_CXX_FLAGS: /DWIN32 /D_WINDOWS /EHsc /Zc:__cplusplus /D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR /bigobj /FS /utf-8
+
+CMAKE_CXX_FLAGS_DEBUG: /Ob0 /Od /RTC1 /bigobj
+
+CMAKE_CXX_FLAGS_RELEASE: /O2 /Ob2 /DNDEBUG /bigobj
+================================================================================
+
+-- CXX_AVX_FLAGS: /arch:AVX
+-- CXX_AVX2_FLAGS: /arch:AVX2
+-- CXX_AVX512_FLAGS: /arch:AVX512
+CMake Warning (author) at C:/src/venv-libtorch/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake:493 (message):
+  The package name passed to find_package_handle_standard_args() (OpenMP_C)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects find_package() result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:651 (find_package_handle_standard_args)
+  third_party/fbgemm/CMakeLists.txt:129 (find_package)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- Found OpenMP_C: -openmp:experimental
+CMake Warning (author) at C:/src/venv-libtorch/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake:493 (message):
+  The package name passed to find_package_handle_standard_args() (OpenMP_CXX)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects find_package() result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:651 (find_package_handle_standard_args)
+  third_party/fbgemm/CMakeLists.txt:129 (find_package)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- Found OpenMP_CXX: -openmp:experimental
+-- OpenMP found: OpenMP_C_INCLUDE_DIRS =
+
+
+================================================================================
+CPP Library Target: fbgemm_generic (OBJECT)
+
+SRCS:
+src/EmbeddingSpMDM.cc
+src/EmbeddingSpMDMNBit.cc
+src/ExecuteKernel.cc
+src/ExecuteKernelU8S8.cc
+src/Fbgemm.cc
+src/FbgemmBfloat16Convert.cc
+src/FbgemmConv.cc
+src/FbgemmFPCommon.cc
+src/FbgemmFP16.cc
+src/FbgemmFloat16Convert.cc
+src/FbgemmI64.cc
+src/FbgemmSparseDense.cc
+src/FbgemmI8Spmdm.cc
+src/FbgemmPackMatrixB.cc
+src/GenerateKernelDirectConvU8S8S32ACC32.cc
+src/GenerateKernel.cc
+src/GenerateKernelU8S8S32ACC16.cc
+src/GenerateKernelU8S8S32ACC16Avx512.cc
+src/GenerateKernelU8S8S32ACC16Avx512VNNI.cc
+src/GenerateKernelU8S8S32ACC32.cc
+src/GenerateKernelU8S8S32ACC32Avx512VNNI.cc
+src/GroupwiseConv.cc
+src/GroupwiseConvAcc32Avx2.cc
+src/GroupwiseConvAcc32Avx512.cc
+src/PackAMatrix.cc
+src/PackAWithIm2Col.cc
+src/PackAWithQuantRowOffset.cc
+src/PackAWithRowOffset.cc
+src/PackBMatrix.cc
+src/PackMatrix.cc
+src/PackWeightMatrixForGConv.cc
+src/PackWeightsForConv.cc
+src/PackWeightsForDirectConv.cc
+src/QuantUtils.cc
+src/RowWiseSparseAdagradFused.cc
+src/SparseAdagrad.cc
+src/spmmUtils.cc
+src/TransposeUtils.cc
+src/GenerateI8Depthwise.cc
+src/RefImplementations.cc
+src/Utils.cc
+
+CC_FLAGS:
+
+
+MSVC_FLAGS:
+/wd4717
+/bigobj
+
+DEFINITIONS:
+FBGEMM_STATIC
+
+ENABLE_IPO:
+
+
+INCLUDE_DIRS:
+$<BUILD_INTERFACE:C:/src/pytorch-2.16.0/third_party/fbgemm>
+$<BUILD_INTERFACE:C:/src/pytorch-2.16.0/third_party/fbgemm/include>
+$<BUILD_INTERFACE:C:/src/pytorch-2.16.0/third_party/fbgemm/bench>
+
+Library Dependencies:
+$<BUILD_INTERFACE:cpuinfo>
+$<BUILD_INTERFACE:asmjit>
+
+Output Library:
+fbgemm_generic
+
+Install Destination:
+lib
+================================================================================
+
+-- Processor is AMD64; will build AVX2 target
+
+
+================================================================================
+CPP Library Target: fbgemm_avx2 (OBJECT)
+
+SRCS:
+src/EmbeddingSpMDMAvx2.cc
+src/FbgemmBfloat16ConvertAvx2.cc
+src/FbgemmFloat16ConvertAvx2.cc
+src/FbgemmI8DepthwisePerChannelQuantAvx2.cc
+src/FbgemmSparseDenseAvx2.cc
+src/FbgemmSparseDenseInt8Avx2.cc
+src/OptimizedKernelsAvx2.cc
+src/QuantUtilsAvx2.cc
+src/spmmUtilsAvx2.cc
+src/UtilsAvx2.cc
+src/FbgemmI8Depthwise3DAvx2.cc
+src/FbgemmI8DepthwiseAvx2.cc
+src/PackDepthwiseConvMatrixAvx2.cc
+src/FbgemmFP16UKernelsIntrinsicAvx2.cc
+
+CC_FLAGS:
+-m64
+-mf16c
+-mfma
+/arch:AVX2
+
+MSVC_FLAGS:
+/arch:AVX2
+
+DEFINITIONS:
+
+
+ENABLE_IPO:
+
+
+INCLUDE_DIRS:
+
+
+Library Dependencies:
+$<BUILD_INTERFACE:cpuinfo>
+$<BUILD_INTERFACE:asmjit>
+fbgemm_generic
+
+Output Library:
+fbgemm_avx2
+
+Install Destination:
+lib
+================================================================================
+
+-- Processor is AMD64; will build AVX512 target
+
+
+================================================================================
+CPP Library Target: fbgemm_avx512 (OBJECT)
+
+SRCS:
+src/FbgemmBfloat16ConvertAvx512.cc
+src/EmbeddingSpMDMAvx512.cc
+src/FbgemmFloat16ConvertAvx512.cc
+src/FbgemmSparseDenseAvx512.cc
+src/FbgemmSparseDenseInt8Avx512.cc
+src/FbgemmSparseDenseVectorInt8Avx512.cc
+src/QuantUtilsAvx512.cc
+src/UtilsAvx512.cc
+src/FbgemmFP16UKernelsIntrinsicAvx512.cc
+src/FbgemmFP16UKernelsIntrinsicAvx512_256.cc
+
+CC_FLAGS:
+-m64
+-mfma
+/arch:AVX512
+/arch:AVX2
+
+MSVC_FLAGS:
+/arch:AVX512
+/arch:AVX2
+
+DEFINITIONS:
+
+
+ENABLE_IPO:
+
+
+INCLUDE_DIRS:
+
+
+Library Dependencies:
+$<BUILD_INTERFACE:cpuinfo>
+$<BUILD_INTERFACE:asmjit>
+fbgemm_generic
+
+Output Library:
+fbgemm_avx512
+
+Install Destination:
+lib
+================================================================================
+
+-- Processor is AMD64; will NOT build Neon target
+-- Processor is AMD64; will NOT build SVE target
+-- Will build autovec target
+
+
+================================================================================
+CPP Library Target: fbgemm_autovec (OBJECT)
+
+SRCS:
+src/EmbeddingSpMDMAutovec.cc
+src/EmbeddingStatsTracker.cc
+
+CC_FLAGS:
+
+
+MSVC_FLAGS:
+
+
+DEFINITIONS:
+
+
+ENABLE_IPO:
+OFF
+
+INCLUDE_DIRS:
+
+
+Library Dependencies:
+$<BUILD_INTERFACE:cpuinfo>
+$<BUILD_INTERFACE:asmjit>
+fbgemm_generic
+
+Output Library:
+fbgemm_autovec
+
+Install Destination:
+lib
+================================================================================
+
+
+
+================================================================================
+CPP Library Target: fbgemm (STATIC)
+
+SRCS:
+
+
+CC_FLAGS:
+
+
+MSVC_FLAGS:
+
+
+DEFINITIONS:
+
+
+ENABLE_IPO:
+
+
+INCLUDE_DIRS:
+
+
+Library Dependencies:
+fbgemm_generic
+fbgemm_avx2
+fbgemm_avx512
+fbgemm_autovec
+
+Output Library:
+fbgemm
+
+Install Destination:
+lib
+================================================================================
+
+** AsmJit Summary **
+   ASMJIT_DIR=C:/src/pytorch-2.16.0/third_party/fbgemm/external/asmjit
+   ASMJIT_TEST=FALSE
+   ASMJIT_TARGET_TYPE=STATIC
+   ASMJIT_DEPS=
+   ASMJIT_LIBS=asmjit
+   ASMJIT_CFLAGS=-DASMJIT_STATIC
+   ASMJIT_PRIVATE_CFLAGS=-MP;-GF;-Zc:__cplusplus;-Zc:inline;-Zc:strictStrings;-Zc:threadSafeInit-;-W4;-DASMJIT_STATIC
+   ASMJIT_PRIVATE_CFLAGS_DBG=-GS
+   ASMJIT_PRIVATE_CFLAGS_REL=-GS-;-O2;-Oi
+CMake Warning (deprecated) at third_party/ittapi/CMakeLists.txt:7 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning at cmake/Dependencies.cmake:743 (message):
+  FP16 is only cmake-2.8 compatible
+Call Stack (most recent call first):
+  CMakeLists.txt:1051 (include)
+
+
+CMake Warning (deprecated) at third_party/FP16/CMakeLists.txt:1 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+CMake Warning (deprecated) at third_party/psimd/CMakeLists.txt:1 (CMAKE_MINIMUM_REQUIRED):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- Using third party subdirectory Eigen.
+-- Using third_party/pybind11.
+-- pybind11 include dirs: C:/src/pytorch-2.16.0/cmake/../third_party/pybind11/include
+-- Adding OpenMP CXX_FLAGS: -openmp:experimental
+-- Will link against OpenMP libraries: C:/src/venv-libtorch/Library/lib/libiomp5md.lib
+-- ONNX_PROTOC_EXECUTABLE: $<TARGET_FILE:protobuf::protoc>
+-- Protobuf_VERSION: Protobuf_VERSION_NOTFOUND
+Generated: C:/src/pytorch-2.16.0/build/third_party/onnx/onnx/onnx_onnx_torch-ml.proto
+Generated: C:/src/pytorch-2.16.0/build/third_party/onnx/onnx/onnx-operators_onnx_torch-ml.proto
+Generated: C:/src/pytorch-2.16.0/build/third_party/onnx/onnx/onnx-data_onnx_torch.proto
+--
+-- ******** Summary ********
+--   CMake version                     : 4.5.1
+--   CMake command                     : C:/src/venv-libtorch/Lib/site-packages/cmake/data/bin/cmake.exe
+--   System                            : Windows
+--   C++ compiler                      : C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe
+--   C++ compiler version              : 19.52.37032.0
+--   CXX flags                         : /DWIN32 /D_WINDOWS /EHsc /Zc:__cplusplus /D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR /bigobj /FS /utf-8 /EHsc /wd26812
+--   Build type                        : Debug
+--   Compile definitions               : MKL_HAS_SBGEMM;MKL_HAS_SHGEMM;ONNX_ML=1;ONNXIFI_ENABLE_EXT=1
+--   CMAKE_PREFIX_PATH                 : C:\src\venv-libtorch/Library;C:\src\venv-libtorch;C:\src\venv-libtorch\Lib\site-packages;C:\Program Files\NVIDIA\CUDNN\v9.29;C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5;C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5
+--   CMAKE_INSTALL_PREFIX              : C:/src/pytorch-2.16.0/torch
+--   CMAKE_MODULE_PATH                 : C:/src/pytorch-2.16.0/cmake/Modules;C:/src/pytorch-2.16.0/cmake/public/../Modules_CUDA_fix
+--
+--   ONNX version                      : 1.18.0
+--   ONNX NAMESPACE                    : onnx_torch
+--   ONNX_USE_LITE_PROTO               : OFF
+--   USE_PROTOBUF_SHARED_LIBS          : OFF
+--   ONNX_DISABLE_EXCEPTIONS           : OFF
+--   ONNX_DISABLE_STATIC_REGISTRATION  : OFF
+--   ONNX_WERROR                       : OFF
+--   ONNX_BUILD_TESTS                  : OFF
+--   BUILD_SHARED_LIBS                 : OFF
+--
+--   Protobuf compiler                 : $<TARGET_FILE:protobuf::protoc>
+--   Protobuf includes                 :
+--   Protobuf libraries                :
+--   ONNX_BUILD_PYTHON                 : OFF
+-- Found CUDA with FP16 support, compiling with torch.cuda.HalfTensor
+-- Removing -DNDEBUG from compile flags
+-- Found a library with LAPACK API (mkl).
+disabling ROCM because NOT USE_ROCM is set
+-- MIOpen not found. Compiling without MIOpen support
+-- Will build oneDNN UKERNEL
+-- MKLDNN_CPU_RUNTIME = OMP
+CMake Warning (deprecated) at third_party/ideep/mkl-dnn/CMakeLists.txt:37 (cmake_policy):
+  The OLD behavior for policy CMP0146 will be removed from a future version
+  of CMake.
+
+  The cmake-policies(7) manual explains that the OLD behaviors of all
+  policies are deprecated and that a policy should be set to OLD only under
+  specific short-term circumstances.  Projects should be ported to the NEW
+  behavior and not rely on setting a policy to OLD.
+This warning is for project developers.  Use -Wno-author or -Wno-deprecated
+to suppress it.
+
+-- DNNL_TARGET_ARCH: X64
+-- ONEDNN_LIBRARY_TYPE: STATIC (default: SHARED)
+-- ONEDNN_ARCH_OPT_FLAGS:  (default: HostOpts)
+-- ONEDNN_EXPERIMENTAL_UKERNEL: ON (default: OFF)
+CMake Warning (author) at C:/src/venv-libtorch/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake:493 (message):
+  The package name passed to find_package_handle_standard_args() (OpenMP_C)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects find_package() result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:651 (find_package_handle_standard_args)
+  third_party/ideep/mkl-dnn/cmake/OpenMP.cmake:50 (find_package)
+  third_party/ideep/mkl-dnn/CMakeLists.txt:98 (include)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- Found OpenMP_C: -openmp:experimental
+CMake Warning (author) at C:/src/venv-libtorch/Lib/site-packages/cmake/data/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake:493 (message):
+  The package name passed to find_package_handle_standard_args() (OpenMP_CXX)
+  does not match the name of the calling package (OpenMP).  This can lead to
+  problems in calling code that expects find_package() result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/Modules/FindOpenMP.cmake:651 (find_package_handle_standard_args)
+  third_party/ideep/mkl-dnn/cmake/OpenMP.cmake:50 (find_package)
+  third_party/ideep/mkl-dnn/CMakeLists.txt:98 (include)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- Found OpenMP_CXX: -openmp:experimental
+-- Found OpenCL headers: C:/src/pytorch-2.16.0/third_party/ideep/mkl-dnn/third_party/opencl
+-- Enabled testing coverage: CI
+-- Enabled workload: TRAINING
+-- Enabled primitives: ALL
+-- Enabled primitive CPU ISA: ALL
+-- Enabled primitive GPU ISA: ALL
+-- Enabled GeMM kernels ISA: ALL
+-- Primitive cache is enabled
+-- Experimental functionality for ukernels is enabled
+-- Graph component is enabled
+-- Found MKL-DNN: TRUE
+-- {fmt} version: 12.2.1
+-- Build type: Debug
+-- Using Kineto with CUPTI support
+-- Configuring Kineto dependency:
+--   KINETO_SOURCE_DIR = C:/src/pytorch-2.16.0/torch/csrc/profiler/kineto/libkineto
+--   KINETO_BUILD_TESTS = 0
+--   KINETO_INSTALL_TESTS = OFF
+--   KINETO_LIBRARY_TYPE = static
+--   KINETO_BACKEND = cuda
+--  ROCM_SOURCE_DIR =
+-- KINETO_BACKEND = cuda
+-- Found CUPTI
+--  Building with cupti
+--  DYNOLOG_INCLUDE_DIR = C:/src/pytorch-2.16.0/third_party/dynolog_headers
+--  IPCFABRIC_INCLUDE_DIR = C:/src/pytorch-2.16.0/third_party/dynolog_headers/dynolog/src/ipcfabric/
+-- Configured Kineto
+--
+-- Architecture: x64
+-- Set debug level to internal assertion and invariant checking (CMAKE_BUILD_TYPE=Debug)
+-- Use the C++ compiler to compile (MI_USE_CXX=ON)
+--
+-- Library name     : mimalloc-debug
+-- Version          : 2.5.2
+-- Build type       : debug
+-- C++ Compiler     : C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe
+-- Compiler flags   : /Zc:__cplusplus
+-- Compiler defines : MI_DEBUG=2;MI_CMAKE_BUILD_TYPE=debug
+-- Link libraries   : psapi;shell32;user32;advapi32;bcrypt
+-- Build targets    : static
+--
+-- don't use NUMA
+-- Could NOT find Backtrace (missing: Backtrace_LIBRARY Backtrace_INCLUDE_DIR)
+-- headers outputs:
+-- sources outputs:
+-- declarations_yaml outputs:
+CMake Warning (author) in cmake/Codegen.cmake:
+  A logical block opening on the line
+
+    C:/src/pytorch-2.16.0/cmake/Codegen.cmake:378 (if)
+
+  closes on the line
+
+    C:/src/pytorch-2.16.0/cmake/Codegen.cmake:390 (endif)
+
+  with mis-matching arguments.
+Call Stack (most recent call first):
+  caffe2/CMakeLists.txt:11 (include)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+CMake Warning (author) in cmake/Codegen.cmake:
+  A logical block opening on the line
+
+    C:/src/pytorch-2.16.0/cmake/Codegen.cmake:392 (if)
+
+  closes on the line
+
+    C:/src/pytorch-2.16.0/cmake/Codegen.cmake:426 (endif)
+
+  with mis-matching arguments.
+Call Stack (most recent call first):
+  caffe2/CMakeLists.txt:11 (include)
+This warning is for project developers.  Use -Wno-author to suppress it.
+
+-- Using ATen parallel backend: OMP
+-- Could NOT find OpenSSL, try to set the path to OpenSSL root folder in the system variable OPENSSL_ROOT_DIR (missing: OPENSSL_CRYPTO_LIBRARY OPENSSL_INCLUDE_DIR)
+-- Support for OpenMP disabled by CMake option
+-- Configuring build for SLEEF-v3.8.0
+   Target system: Windows-10.0.26300
+   Target processor: AMD64
+   Host system: Windows-10.0.26300
+   Host processor: AMD64
+   Detected C compiler: MSVC @ C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe
+   CMake: 4.5.1
+   Make program: C:/src/venv-libtorch/Scripts/ninja.exe
+-- Using option `/D_CRT_SECURE_NO_WARNINGS /D_CRT_NONSTDC_NO_DEPRECATE  ` to compile libsleef
+-- Building shared libs : OFF
+-- Building static test bins: OFF
+-- MPFR : LIB_MPFR-NOTFOUND
+-- GMP : LIBGMP-NOTFOUND
+-- RT :
+-- FFTW3 : LIBFFTW3-NOTFOUND
+-- OPENSSL :
+-- SDE : SDE_COMMAND-NOTFOUND
+-- COMPILER_SUPPORTS_OPENMP : FALSE
+AT_INSTALL_INCLUDE_DIR include/ATen/core
+core header install: C:/src/pytorch-2.16.0/build/aten/src/ATen/core/aten_interned_strings.h
+core header install: C:/src/pytorch-2.16.0/build/aten/src/ATen/core/TensorBody.h
+-- NVSHMEM not found, not building with NVSHMEM support.
+CMake Warning at CMakeLists.txt:1415 (message):
+  Generated cmake files are only fully tested if one builds with system glog,
+  gflags, and protobuf.  Other settings may generate files that are not well
+  tested.
+
+
+--
+-- ******** Summary ********
+-- General:
+--   CMake version         : 4.5.1
+--   CMake command         : C:/src/venv-libtorch/Lib/site-packages/cmake/data/bin/cmake.exe
+--   System                : Windows
+--   C++ compiler          : C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe
+--   C++ compiler id       : MSVC
+--   C++ compiler version  : 19.52.37032.0
+--   Using ccache if found : OFF
+--   CXX flags             : /DWIN32 /D_WINDOWS /EHsc /Zc:__cplusplus /D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR /bigobj /FS /utf-8 -DUSE_KINETO -DHAS_CUPTI -DUSE_FBGEMM -DSYMBOLICATE_MOBILE_DEBUG_HANDLE /wd4624 /wd4068 /wd4067 /wd4267 /wd4661 /wd4717 /wd4244 /wd4804 /wd4273
+--   Shared LD flags       : /machine:x64 /ignore:4049 /ignore:4217 /ignore:4099
+--   Static LD flags       : /machine:x64 /ignore:4049 /ignore:4217 /ignore:4099
+--   Module LD flags       : /machine:x64 /ignore:4049 /ignore:4217 /ignore:4099
+--   Build type            : Debug
+--   Compile definitions   : MKL_HAS_SBGEMM;MKL_HAS_SHGEMM;ONNX_ML=1;ONNXIFI_ENABLE_EXT=1;ONNX_NAMESPACE=onnx_torch;_CRT_SECURE_NO_DEPRECATE=1;IDEEP_USE_MKL;USE_EXTERNAL_MZCRC;MINIZ_DISABLE_ZIP_READER_CRC32_CHECKS;EXPORT_AOTI_FUNCTIONS;WIN32_LEAN_AND_MEAN;_UCRT_LEGACY_INFINITY;NOMINMAX;USE_MIMALLOC
+--   CMAKE_PREFIX_PATH     : C:\src\venv-libtorch/Library;C:\src\venv-libtorch;C:\src\venv-libtorch\Lib\site-packages;C:\Program Files\NVIDIA\CUDNN\v9.29;C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5;C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5
+--   CMAKE_INSTALL_PREFIX  : C:/src/pytorch-2.16.0/torch
+--   USE_GOLD_LINKER       : OFF
+--   USE_CMAKE_INSTRUMENTATION: OFF
+--
+--   TORCH_VERSION         : 2.16.0
+--   BUILD_STATIC_RUNTIME_BENCHMARK: OFF
+--   BUILD_BINARY          : OFF
+--   BUILD_CUSTOM_PROTOBUF : ON
+--     Link local protobuf : ON
+--   BUILD_PYTHON          : OFF
+--   SKBUILD_PLATLIB_DIR   : <not a scikit-build-core build>
+--   BUILD_SHARED_LIBS     : ON
+--   CAFFE2_USE_MSVC_STATIC_RUNTIME     : OFF
+--   BUILD_TEST            : 0
+--   USE_BLAS              : 1
+--     BLAS                : mkl
+--     BLAS_HAS_SBGEMM     :
+--     BLAS_HAS_SHGEMM     :
+--   USE_LAPACK            : 1
+--     LAPACK              : mkl
+--   USE_ASAN              : OFF
+--   USE_LSAN              : OFF
+--   USE_TSAN              : OFF
+--   USE_CPP_CODE_COVERAGE : OFF
+--   USE_CUDA              : 1
+--     CUDA static link    : OFF
+--     USE_CUDNN           : 1
+--     USE_CUSPARSELT      : OFF
+--     USE_CUDSS           : OFF
+--     USE_CUFILE          : OFF
+--     CUDA version        : 13.5
+--     USE_FLASH_ATTENTION : ON
+--     USE_MEM_EFF_ATTENTION : ON
+--     cuDNN version       : 9.29.0
+--     CUDA root directory : C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5
+--     CUDA library        : C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/lib/x64/cuda.lib
+--     cudart library      : C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/lib/x64/cudart.lib
+--     cublas library      : C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/lib/x64/cublas.lib
+--     cufft library       : C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/lib/x64/cufft.lib
+--     curand library      : C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/lib/x64/curand.lib
+--     cusparse library    : C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/lib/x64/cusparse.lib
+--     cuDNN library       : C:/Program Files/NVIDIA/CUDNN/v9.29/lib/13.5/x64/cudnn.lib
+--     nvrtc               : C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/lib/x64/nvrtc.lib
+--     CUDA include path   : C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/include
+--     NVCC executable     : C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/bin/nvcc.exe
+--     CUDA compiler       : C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/bin/nvcc.exe
+--     CUDA flags          : -D_WINDOWS -Xcompiler=" /EHsc" -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xcompiler /Zc:__cplusplus -Xcompiler /Zc:preprocessor -D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR -Xcompiler /w -w -Xcompiler /FS -Xfatbin -compress-all -DONNX_NAMESPACE=onnx_torch --use-local-env -gencode arch=compute_89,code=sm_89 -Xcudafe --diag_suppress=cc_clobber_ignored,--diag_suppress=field_without_dll_interface,--diag_suppress=base_class_has_different_dll_interface,--diag_suppress=dll_interface_conflict_none_assumed,--diag_suppress=dll_interface_conflict_dllexport_assumed,--diag_suppress=bad_friend_decl --Werror cross-execution-space-call --no-host-device-move-forward --expt-relaxed-constexpr --expt-extended-lambda  -Xcompiler=/wd4819,/wd4503,/wd4190,/wd4244,/wd4251,/wd4275,/wd4522 -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__
+--     CUDA host compiler  :
+--     CUDA --device-c     : OFF
+--   USE_XPU               : 0
+--   USE_ROCM              : OFF
+--   USE_EIGEN_FOR_BLAS    :
+--   USE_EIGEN_FOR_SPARSE  : OFF
+--   USE_FBGEMM            : ON
+--   USE_MSLK              : OFF
+--   USE_KINETO            : ON
+--   USE_GFLAGS            : OFF
+--   USE_GLOG              : OFF
+--   USE_MPS               : OFF
+--   CAN_COMPILE_METAL     :
+--   CAN_COMPILE_METAL_40  :
+--   USE_MKL               : ON
+--     USE_STATIC_MKL      : OFF
+--   USE_MKLDNN            : ON
+--   USE_MKLDNN_ACL        : OFF
+--   USE_PRIORITIZED_TEXT_FOR_LD : OFF
+--   USE_LLVM_BOLT         : OFF
+--   LLVM_BOLT_PROFILES_DIR :
+--   USE_UCC               : OFF
+--   USE_ITT               : ON
+--   USE_XCCL              : OFF
+--   USE_NCCL              : OFF
+--   Found NVSHMEM         :
+--   USE_NUMPY             : ON
+--   USE_OPENMP            : ON
+--   USE_MIMALLOC          : ON
+--     USE_MIMALLOC_ON_MKL   : OFF
+--   USE_PYTORCH_QNNPACK   : OFF
+--   USE_XNNPACK           : OFF
+--   USE_DISTRIBUTED       : 0
+--   Public Dependencies  : caffe2::mkl
+--   Private Dependencies : Threads::Threads;fbgemm;ittnotify;fp16;caffe2::openmp;fmt::fmt-header-only;kineto
+--   Public CUDA Deps.    :
+--   Private CUDA Deps.   : caffe2::cufft;caffe2::cublas;torch::cudnn;caffe2::nvrtc_runtime;fmt::fmt-header-only;C:/src/venv-libtorch/Library/lib/mkl_lapack95_lp64.lib;C:/src/venv-libtorch/Library/lib/mkl_intel_lp64.lib;C:/src/venv-libtorch/Library/lib/mkl_intel_thread.lib;C:/src/venv-libtorch/Library/lib/mkl_core.lib;C:/src/venv-libtorch/Library/lib/libiomp5md.lib;C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5/lib/x64/cudart_static.lib;CUDA::cusparse;CUDA::cufft;CUDA::cusolver;ATEN_CUDA_FILES_GEN_LIB
+--   BUILD_LAZY_TS_BACKEND   : ON
+--   USE_ROCM_KERNEL_ASSERT : OFF
+-- Configuring done (14.0s)
+-- Generating done (1.7s)
+-- Build files have been written to: C:/src/pytorch-2.16.0/build
+
+(venv-libtorch) C:\src\pytorch-2.16.0>findstr /I /C:"CUDNN" build\CMakeCache.txt
+CUDNN_INCLUDE_DIR:STRING=C:\Program Files\NVIDIA\CUDNN\v9.29\include\13.5
+CUDNN_INCLUDE_PATH:PATH=C:/Program Files/NVIDIA/CUDNN/v9.29/include/13.5
+CUDNN_LIBRARY:STRING=C:\Program Files\NVIDIA\CUDNN\v9.29\lib\13.5\x64
+CUDNN_LIBRARY_PATH:FILEPATH=C:/Program Files/NVIDIA/CUDNN/v9.29/lib/13.5/x64/cudnn.lib
+CUDNN_ROOT:STRING=C:\Program Files\NVIDIA\CUDNN\v9.29
+//Look for static CUDNN
+CUDNN_STATIC:BOOL=OFF
+//Use cuDNN
+USE_CUDNN:BOOL=1
+//Use cuDNN static libraries
+USE_STATIC_CUDNN:BOOL=OFF
+//ADVANCED property for variable: CUDNN_INCLUDE_DIR
+CUDNN_INCLUDE_DIR-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CUDNN_LIBRARY
+CUDNN_LIBRARY-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: CUDNN_ROOT
+CUDNN_ROOT-ADVANCED:INTERNAL=1
+ENVFWD_FORWARDED_NAMES:INTERNAL=BUILD_SHARED_LIBS;BUILD_TEST;CMAKE_BUILD_TYPE;CMAKE_GENERATOR;CMAKE_INCLUDE_PATH;CMAKE_LIBRARY_PATH;CMAKE_PREFIX_PATH;CUDNN_INCLUDE_DIR;CUDNN_LIBRARY;CUDNN_ROOT;TORCH_CUDA_ARCH_LIST;USE_CUDA;USE_CUDNN;USE_DISTRIBUTED;USE_MAGMA;USE_XPU
+//Details about finding CUDNN
+FIND_PACKAGE_MESSAGE_DETAILS_CUDNN:INTERNAL=[C:/Program Files/NVIDIA/CUDNN/v9.29/lib/13.5/x64/cudnn.lib][C:/Program Files/NVIDIA/CUDNN/v9.29/include/13.5][v()]
+
+(venv-libtorch) C:\src\pytorch-2.16.0>findstr /I /C:"CMAKE_BUILD_TYPE:" /C:"CMAKE_GENERATOR:" /C:"CMAKE_CXX_COMPILER:" /C:"USE_CUDA:" /C:"USE_CUDNN:" /C:"BUILD_SHARED_LIBS:" build\CMakeCache.txt
+BUILD_SHARED_LIBS:BOOL=ON
+CMAKE_BUILD_TYPE:STRING=Debug
+CMAKE_CXX_COMPILER:FILEPATH=C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe
+SLEEF_BUILD_SHARED_LIBS:BOOL=OFF
+USE_CUDA:BOOL=1
+USE_CUDNN:BOOL=1
+protobuf_BUILD_SHARED_LIBS:BOOL=OFF
+CMAKE_GENERATOR:INTERNAL=Ninja
+
+(venv-libtorch) C:\src\pytorch-2.16.0>cmake --build build --target install --parallel 2 > C:\src\libtorch-build.log 2>&1
+
+(venv-libtorch) C:\src\pytorch-2.16.0>findstr /I /C:"CMAKE_BUILD_TYPE:" /C:"CMAKE_GENERATOR:" /C:"CMAKE_CXX_COMPILER:" /C:"USE_CUDA:" /C:"USE_CUDNN:" /C:"BUILD_SHARED_LIBS:" build\CMakeCache.txt
+BUILD_SHARED_LIBS:BOOL=ON
+CMAKE_BUILD_TYPE:STRING=Debug
+CMAKE_CXX_COMPILER:FILEPATH=C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe
+SLEEF_BUILD_SHARED_LIBS:BOOL=OFF
+USE_CUDA:BOOL=1
+USE_CUDNN:BOOL=1
+protobuf_BUILD_SHARED_LIBS:BOOL=OFF
+CMAKE_GENERATOR:INTERNAL=Ninja
+
+(venv-libtorch) C:\src\pytorch-2.16.0>cmake --install build --config Debug --prefix C:\src\libtorch-2.16.0-debug
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir C:\src\libtorch-2.16.0-debug
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\src\libtorch-2.16.0-debug
+
+12/28/2026  10:32 AM    <DIR>          .
+12/28/2026  10:32 AM    <DIR>          ..
+12/28/2026  10:32 AM    <DIR>          bin
+12/28/2026  10:32 AM    <DIR>          cmake
+12/28/2026  10:32 AM    <DIR>          include
+12/28/2026  10:32 AM    <DIR>          lib
+12/28/2026  10:32 AM    <DIR>          share
+               0 File(s)              0 bytes
+               7 Dir(s)  245,310,164,992 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir C:\src\libtorch-2.16.0-debug\lib\c10.*
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\src\libtorch-2.16.0-debug\lib
+
+12/27/2026  10:59 PM         3,720,704 c10.dll
+12/26/2026  12:27 PM           858,412 c10.lib
+12/27/2026  10:59 PM        21,663,744 c10.pdb
+               3 File(s)     26,242,860 bytes
+               0 Dir(s)  245,309,775,872 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir C:\src\libtorch-2.16.0-debug\lib\c10_cuda.*
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\src\libtorch-2.16.0-debug\lib
+
+12/28/2026  12:19 AM         2,540,544 c10_cuda.dll
+12/26/2026  01:44 PM            91,878 c10_cuda.lib
+12/28/2026  12:19 AM        19,206,144 c10_cuda.pdb
+               3 File(s)     21,838,566 bytes
+               0 Dir(s)  245,309,648,896 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir C:\src\libtorch-2.16.0-debug\lib\torch.*
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\src\libtorch-2.16.0-debug\lib
+
+12/28/2026  03:09 AM            25,600 torch.dll
+12/27/2026  01:57 AM             1,832 torch.lib
+               2 File(s)         27,432 bytes
+               0 Dir(s)  245,309,648,896 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir C:\src\libtorch-2.16.0-debug\lib\torch_cpu.*
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\src\libtorch-2.16.0-debug\lib
+
+12/28/2026  12:24 AM       631,471,104 torch_cpu.dll
+12/28/2026  12:23 AM        28,669,878 torch_cpu.lib
+12/28/2026  12:24 AM     2,588,946,432 torch_cpu.pdb
+               3 File(s)  3,249,087,414 bytes
+               0 Dir(s)  245,309,640,704 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dir C:\src\libtorch-2.16.0-debug\lib\torch_cuda.*
+ Volume in drive C is Windows
+ Volume Serial Number is 1E4A-E270
+
+ Directory of C:\src\libtorch-2.16.0-debug\lib
+
+12/28/2026  03:09 AM       230,389,760 torch_cuda.dll
+12/28/2026  03:08 AM         2,118,526 torch_cuda.lib
+12/28/2026  03:09 AM     1,047,556,096 torch_cuda.pdb
+               3 File(s)  1,280,064,382 bytes
+               0 Dir(s)  245,309,640,704 bytes free
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dumpbin /DEPENDENTS C:\src\libtorch-2.16.0-debug\lib\c10.dll
+Microsoft (R) COFF/PE Dumper Version 14.52.37032.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file C:\src\libtorch-2.16.0-debug\lib\c10.dll
+
+File Type: DLL
+
+  Image has the following dependencies:
+
+    ADVAPI32.dll
+    KERNEL32.dll
+    MSVCP140D.dll
+    dbghelp.dll
+    VCRUNTIME140D.dll
+    VCRUNTIME140_1D.dll
+    ucrtbased.dll
+
+  Summary
+
+       16000 .data
+       35000 .pdata
+       E1000 .rdata
+        4000 .reloc
+        1000 .rsrc
+      267000 .text
+
+(venv-libtorch) C:\src\pytorch-2.16.0>dumpbin /DEPENDENTS C:\src\libtorch-2.16.0-debug\lib\torch_cpu.dll
+Microsoft (R) COFF/PE Dumper Version 14.52.37032.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file C:\src\libtorch-2.16.0-debug\lib\torch_cpu.dll
+
+File Type: DLL
+
+  Image has the following dependencies:
+
+    c10.dll
+    libiomp5md.dll
+    cupti64_13.dll
+    KERNEL32.dll
+    MSVCP140D.dll
+    VCOMP140D.DLL
+    WS2_32.dll
+    VCRUNTIME140D.dll
+    VCRUNTIME140_1D.dll
+    ucrtbased.dll
+
+  Summary
+
+      921000 .data
+     146C000 .pdata
+     7FED000 .rdata
+      28C000 .reloc
+        1000 .rsrc
+    1BA78000 .text
+       F0000 IPPCODE
+        2000 IPPDATA
